@@ -35,6 +35,10 @@ suggestion, not a decision.
 14. **Q16** (30 December 2026): explore on petclinic only; confirm on all of Runs A, B and C.
 15. **Q18** (30 December 2026): three styles, as follows from Q1 and Q16.
 16. **Q23** (30 December 2026): an entity is a database table and a field a column, in every style.
+17. **Q14** (30 December 2026): the tool is checked on examples with known answers and on hand-traced trees, errors counted
+    for each style; at least 95% of uses found and 95% of reported uses true, no style more than 3 points behind.
+18. **Q15** (30 December 2026): checkpoint 1 then every 10th to 60 on petclinic; checkpoint 1 then every 25th to 250 on Runs
+    A, B and C.
 
 ## Words used
 
@@ -497,7 +501,15 @@ was proposed:
 4. *A gap:* with Run C locked, no injection rests on the known examples until the runs are opened; then a sample is checked by hand
    before any result is looked at.
 
-**Answer:**
+**Answer:** the proposal above, with one addition (the author, 30 December 2026). *Reason:* the tool needs testing to verify it, as there
+is no equivalent of Run C (no injection) to explore on.
+
+1. Known examples, hand checks and errors counted for each style, as proposed.
+2. **Addition** (proposed by Claude): uses **missed** and uses **invented** are counted apart, and each must be at least 95% right, so
+   that a tool claiming every tree uses everything cannot pass. That is, at least 95% of the true uses are found, and at least
+   95% of the uses reported are true. No style more than 3 points behind another on either.
+
+*Still to set:* how many trees are checked by hand for each style.
 
 ### Q15. When do we measure?
 
@@ -512,7 +524,25 @@ started, which takes time.
 what happens when a checkpoint will not build or start (leaning: reported as missing, never dropped
 silently).
 
-**Answer:**
+**Answer:** set checkpoints (the author, 30 December 2026).
+
+1. **Petclinic:** checkpoint 1, then every 10th: 1, 10, 20, 30, 40, 50, 60.
+2. **Runs A, B and C:** checkpoint 1, then every 25th: 1, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250.
+
+*Put with the question and not objected to:* a checkpoint that will not compile is reported as missing, never dropped
+silently. Nothing needs to start (Q13).
+
+*Reason, in the author's terms:*
+
+1. The measure is a snapshot: at any point it shows how well placement is going, so it can be run on the end state alone to
+   see the results.
+2. A trend is also wanted, but compiling every checkpoint is extremely time consuming. The set checkpoints are an
+   approximation, to see if anything is there: a trade of accuracy against time.
+3. If something is there, further checkpoints may be run for more accuracy. Clear early markers of the different end states
+   may already show enough.
+
+*Claude's point, not decided:* before the confirmation data are opened, the plan should say what would lead to running
+further checkpoints, so the choice is not seen as made to suit a result.
 
 ## Part F. The evidence
 
