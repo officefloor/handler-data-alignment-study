@@ -1,4 +1,4 @@
-# tree-cohesion-study
+# handler-data-alignment-study
 
 Does the way code is decomposed follow its data, or is another force at work?
 

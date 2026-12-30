@@ -718,6 +718,27 @@ when two trees, or two uses of data, are alike by that force. The candidates: da
 convention of the style, re-use, and size. Two forces can go together, so the rules must be able to separate them. To be taken
 before the prototype, with options drawn from how [20] measured its own.
 
+*Proposal (Claude, 31 December 2026), put to the author, not answered.* Take two uses of data in one chain (such as "read owner",
+"update visit") and ask whether they sit in the same tree. Each force says when they should:
+
+| Force | The two uses should share a tree when they |
+|---|---|
+| **Data** | touch the same table |
+| **Step** | do the same action (create, read, update, delete) |
+| **Endpoint** | serve the same endpoint. Added here: with one handler for an endpoint, the architecture itself forces this |
+| **Re-use** | come in through the same shared method |
+
+Size is not a rule for pairs: the shuffle keeps each tree's number of uses, so size cannot make a pattern by itself. Convention shows
+as the same split of steps at endpoint after endpoint, and is reported as a description.
+
+How to separate forces that go together:
+
+- **A.** Score each force alone, as [20] did. Simple, but overlapping forces share the credit.
+- **B.** Look only where two forces **disagree**: same table but different action, against same action but different table.
+- **C.** Weigh all the forces at once in one statistical model. Handles every overlap, but is hard to picture and to check.
+
+*Leaning:* B as the main reading, inside endpoints with more than one tree, with A beside it.
+
 **Answer:**
 
 ### Q23. What is an entity where there may be no entity classes?

@@ -1,4 +1,4 @@
-# tree-cohesion-study: working notes for Claude
+# handler-data-alignment-study: working notes for Claude
 
 ## What this is
 
@@ -9,7 +9,7 @@ A study of whether the way code is decomposed follows its data, or another force
 questions. Q1 to Q20 and Q23 decided: three styles (no injection, Spring, OfficeFloor), explored on petclinic and
 confirmed on Runs A, B and C. No code written, nothing measured.
 
-**Next:** Q22. Q21 is discussed but not decided (notes under it); the author will come back to it.
+**Next:** Q22, put to the author with a proposal under it. Q21 is discussed but not decided (notes under it); the author will come back to it.
 Q22 (telling the rival forces apart) is needed before the prototype. A few sources are still to be read (`LITERATURE.md`).
 
 ## Rules
