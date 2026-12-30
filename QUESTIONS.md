@@ -39,6 +39,12 @@ suggestion, not a decision.
     for each style; at least 95% of uses found and 95% of reported uses true, no style more than 3 points behind.
 18. **Q15** (30 December 2026): checkpoint 1 then every 10th to 60 on petclinic; checkpoint 1 then every 25th to 250 on Runs
     A, B and C.
+19. **Q17** (30 December 2026): the difference in instructions is accepted and stated: each style has reasonable prompts in
+    keeping with its architecture.
+20. **Q19** (30 December 2026): both studies explore, are tagged as ready, and only then open the run data; anything after
+    that is exploratory.
+21. **Q20** (30 December 2026): the measure is handler-data alignment, its faults mixing and spread; the venue waits for the
+    prototype.
 
 ## Words used
 
@@ -606,7 +612,14 @@ OfficeFloor hard because they were trained on call-and-return.
 
 *From the literature:* In one study more detailed requirements did not improve agents' structure [11]. That was a different agent, so it is a hint only.
 
-**Answer:**
+**Answer:** A, accept it and say so (the author, 30 December 2026).
+
+*Reason, in the author's terms:*
+
+1. New runs would take weeks. They may be done, but there is enough data now to get some results.
+2. The prompts differ only to allow for the AI having seen much Spring code and very little OfficeFloor code.
+3. Tweaking prompts is covered by many other studies. This one looks at how architecture constrains things, with
+   "reasonable" prompts that keep to the architecture's style.
 
 ### Q18. Is it only Spring and OfficeFloor?
 
@@ -636,7 +649,15 @@ Q16, 30 December 2026).
 
 *Leaning:* A. That study is close to being frozen, and both need the same machine.
 
-**Answer:**
+**Answer:** side by side, each fixed before the runs are opened (the author, 30 December 2026).
+
+1. The runs are done and their data is fixed.
+2. Each study does its own exploration and is then tagged as ready.
+3. Nothing changes after that, and both can open the run data and execute their scripts.
+4. Anything further from that point is exploratory.
+
+*Read with Q16 (Claude):* this study still opens the runs only once placement-choice-study's tag `plan-v1` is set and this study's
+own plan is tagged.
 
 ### Q20. What are the paper's words, and where does it go?
 
@@ -646,7 +667,12 @@ settle: the name for the measure, the names for its two faults (working names: *
 
 *Leaning:* leave until the prototype shows what the measure sees.
 
-**Answer:**
+**Answer:** the measure is **handler-data alignment**, a measure of handler decomposition; its two faults are **mixing**
+and **spread** ("scattered" is dropped). Venue, deadline and length wait for the prototype (the author, 30 December 2026).
+
+*Reason, in the author's terms:* the handler is the solution, and the problem requires working on particular data. So: does
+the handler (the plugin point that extends the framework implementing the architecture) align with the data of the problem
+it is solving?
 
 ## Added later
 

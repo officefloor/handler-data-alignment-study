@@ -6,10 +6,10 @@ A study of whether the way code is decomposed follows its data, or another force
 `IDEA.md`, `LITERATURE.md` and `QUESTIONS.md`.
 
 **Where it stands (30 December 2026):** first pass of the literature done, and its findings added to the
-questions. Q1 to Q16, Q18 and Q23 decided: three styles (no injection, Spring, OfficeFloor), explored on petclinic and
+questions. Q1 to Q20 and Q23 decided: three styles (no injection, Spring, OfficeFloor), explored on petclinic and
 confirmed on Runs A, B and C. No code written, nothing measured.
 
-**Next:** Q17, then Q19 to Q22, one at a time.
+**Next:** Q21 and Q22, one at a time.
 Q22 (telling the rival forces apart) is needed before the prototype. A few sources are still to be read (`LITERATURE.md`).
 
 ## Rules
