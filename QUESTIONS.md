@@ -690,7 +690,26 @@ the paper will ask whether the study's idea of a good division is the wrong one.
 
 *Leaning:* A. It turns the objection into something the study can lose.
 
-**Answer:**
+*Where this stands (30 December 2026): discussed, **not decided**; to come back to.*
+
+*In the author's terms:*
+
+1. Parnas says steps are not a good decomposition, but an OfficeFloor step does not stop repository layers and the like being
+   used in it. The step is merely the business process step.
+2. If the information model changes, so does the application on top of it. This is why a database outlives its application.
+3. Saying there must be only one place to change something might restrict the solution so that it does not match the problem.
+   But responsibility should not be unduly spread if it is going to change frequently.
+4. OfficeFloor is successful in dividing by business steps, with administration and governance providing the horizontal
+   concerns.
+
+*Claude's draft, not agreed:* handlers are business steps and may call layers that hide technical detail; spread is measured and
+reported, not automatically a fault. The study measures how well handlers align with the problem's data and does not claim this
+shows the best decomposition for future change. Change is explored only through the runs.
+
+*Claude's points, not decided:* (a) Counting the handlers edited for requests that change the data model, in all styles, would test
+the objection more directly; to be more than exploratory it must be in the plan before the confirmation runs are opened. (b)
+Point 4 is a claim the study has not measured. Where administration or governance has methods the framework calls, check whether
+they are trees under Q4 and Q13.
 
 ### Q22. How is each rival force told apart?
 
