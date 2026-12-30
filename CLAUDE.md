@@ -5,10 +5,11 @@
 A study of whether code divides a problem's data the way the problem does. Read `README.md`, then
 `IDEA.md`, `LITERATURE.md` and `QUESTIONS.md`.
 
-**Where it stands (30 December 2026):** ideas and questions captured. No literature read, no question
-decided, no code written, nothing measured.
+**Where it stands (30 December 2026):** first pass of the literature done, and its findings added to the
+questions. Q1, Q16 and Q18 decided: three styles (no injection, Spring, OfficeFloor), explored on petclinic and
+confirmed on Runs A, B and C. No code written, nothing measured.
 
-**Next:** the literature study. Then the questions, one at a time.
+**Next:** Q2, then the other questions, one at a time. A few sources are still to be read (`LITERATURE.md`).
 
 ## Rules
 
@@ -25,7 +26,9 @@ decided, no code written, nothing measured.
 6. **Never read the data locked by placement-choice-study** (its `CLAUDE.md`, rule 1): the ui runs
    (`~/placement-gravity-data/officehq-*`), `open-source-human-confirm`, `open-source-agent` and
    `open-source-human`. Do not even list their contents. Petclinic is free to explore.
-7. **Check sources.** The leads in `LITERATURE.md` are from memory. Cite only what has been found and read.
+   Runs A, B and C are this study's confirmation data (Q16): they open only once that study's tag `plan-v1` is set
+   and this study's plan is fixed.
+7. **Check sources.** Cite only what has been found and read, and only as far as `LITERATURE.md` says it was read.
 
 Carried over from placement-choice-study, for the author to change:
 

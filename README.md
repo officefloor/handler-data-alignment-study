@@ -7,13 +7,17 @@ asks whether that data belongs together for the problem and, where it does not, 
 architecture let it be separated and whether the agent separated it. The shape of the tree is not
 judged: only the data it holds together or splits apart.
 
-**Status (30 December 2026): ideas captured. Nothing is decided, built or measured.**
+**Status (30 December 2026): first pass of the literature done, and the first questions decided. Nothing is
+built or measured.**
+
+It compares three ways of connecting code: no injection, Spring's injection and OfficeFloor's function
+injection. It is explored on petclinic and confirmed on runs kept unread until its plan is fixed.
 
 | File | Holds |
 |---|---|
 | [`IDEA.md`](IDEA.md) | The thinking so far |
-| [`LITERATURE.md`](LITERATURE.md) | The literature study: what to look for. **To do first** |
-| [`QUESTIONS.md`](QUESTIONS.md) | The questions to decide, one at a time, after the literature |
+| [`LITERATURE.md`](LITERATURE.md) | The literature study: what was found, and what is still to read |
+| [`QUESTIONS.md`](QUESTIONS.md) | The questions to decide, one at a time, with what the literature says about each |
 | [`CLAUDE.md`](CLAUDE.md) | Working notes for Claude |
 
 Order of work:
