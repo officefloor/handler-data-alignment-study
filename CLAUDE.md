@@ -2,14 +2,15 @@
 
 ## What this is
 
-A study of whether code divides a problem's data the way the problem does. Read `README.md`, then
+A study of whether the way code is decomposed follows its data, or another force. Read `README.md`, then
 `IDEA.md`, `LITERATURE.md` and `QUESTIONS.md`.
 
 **Where it stands (30 December 2026):** first pass of the literature done, and its findings added to the
-questions. Q1, Q16 and Q18 decided: three styles (no injection, Spring, OfficeFloor), explored on petclinic and
+questions. Q1 to Q13, Q16, Q18 and Q23 decided: three styles (no injection, Spring, OfficeFloor), explored on petclinic and
 confirmed on Runs A, B and C. No code written, nothing measured.
 
-**Next:** Q2, then the other questions, one at a time. A few sources are still to be read (`LITERATURE.md`).
+**Next:** Q14, already put to the author and waiting for an answer (the proposal is under it). Then Q15, Q17, Q19 to Q22, one at a time.
+Q22 (telling the rival forces apart) is needed before the prototype. A few sources are still to be read (`LITERATURE.md`).
 
 ## Rules
 
@@ -19,8 +20,10 @@ confirmed on Runs A, B and C. No code written, nothing measured.
    decide: a concrete picture first, then the options. Wait for the answer. Write it, with its date and
    reason, under the question, and update "Decided so far".
 3. **A leaning is not a decision.** Do not build on one as if the author had agreed to it.
-4. **The shape of the tree is not judged** (the author): only whether the data it works on belongs together
-   for the problem.
+4. **The shape of the tree is not judged** (the author): only whether the decomposition into trees
+   goes well with the data or follows another force, by the three comparisons of Q10 (rival forces first,
+   then near misses and chance). No judge says which data belongs
+   together (`QUESTIONS.md`, Q10).
 5. **Even-handed between the forms.** A measure must be able to go against OfficeFloor as easily as against
    Spring, and results are reported alike whichever way they fall.
 6. **Never read the data locked by placement-choice-study** (its `CLAUDE.md`, rule 1): the ui runs

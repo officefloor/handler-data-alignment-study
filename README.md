@@ -1,13 +1,13 @@
 # tree-cohesion-study
 
-Does the code divide a problem's data the way the problem does?
+Does the way code is decomposed follow its data, or is another force at work?
 
-Handling a request sets off a tree of method calls, and each tree gathers a group of data. This study
-asks whether that data belongs together for the problem and, where it does not, whether the
-architecture let it be separated and whether the agent separated it. The shape of the tree is not
-judged: only the data it holds together or splits apart.
+A handler is a method the framework calls, and each handler sets off a tree of method calls that uses a group of data. This
+study asks whether that decomposition into trees goes well with the data: whether the trees separate the data more cleanly
+than chance would. Where they do not, it asks what they follow instead. The shape of the tree is not judged, and
+nobody decides beforehand which data belongs together.
 
-**Status (30 December 2026): first pass of the literature done, and the first questions decided. Nothing is
+**Status (30 December 2026): first pass of the literature done, and most of the questions decided. Nothing is
 built or measured.**
 
 It compares three ways of connecting code: no injection, Spring's injection and OfficeFloor's function

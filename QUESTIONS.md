@@ -8,16 +8,42 @@ suggestion, not a decision.
 
 1. **Q1** (30 December 2026): three styles compared: no injection, Spring's injection, OfficeFloor's function
    injection.
-2. **Q16** (30 December 2026): explore on petclinic; confirm on Runs A, B and C.
-3. **Q18** (30 December 2026): three styles, as follows from Q1 and Q16.
+2. **Q2** (30 December 2026): a trade-off predicted. OfficeFloor groups entities best with least unrelated code, but
+   can lose by spread; no injection has focused endpoints but the most unrelated code; Spring lies between on
+   unrelated code.
+3. **Q3** (30 December 2026): judge the call-and-return tree under each initial method: one for a Spring or
+   no-injection endpoint, one for each function in OfficeFloor.
+4. **Q4** (30 December 2026): shared code counts in every tree that calls it, and re-use between trees is measured.
+   Predicted: the higher the re-use, the more data in those trees, less so in OfficeFloor; Spring re-uses most within
+   its trees, no injection least.
+5. **Q5** (30 December 2026): a tree ends where the project's own code ends.
+6. **Q6** (30 December 2026): data is counted by field, with entities beside.
+7. **Q7** (30 December 2026): uses of data are divided into create, read, update and delete: reads are a tree's inputs,
+   the rest its outputs. Loading is not use. Cascaded deletes are marked indirect and reported apart.
+8. **Q8** (30 December 2026): common uses (an entity with the action on it) are set apart as a base set. A fixed rule and an
+   outlier rule are explored against each other.
+9. **Q9** (30 December 2026): mixing and spread are reported separately, spread counted by entity and action.
+10. **Q10** (30 December 2026): no outside judge. Does the decomposition go well with the data, or is another force at work?
+    Three comparisons: rival forces (the main one), near misses, and chance as the floor.
+11. **Q11** (30 December 2026): mixing is part of the solution, a fault only when not well isolated. Predicted: reads spread,
+    creates, updates and deletes do not.
+    Measured inside each chain; styles compared by their chains' results.
+12. **Q12** (30 December 2026): the study shows decomposition; whether poor isolation goes with more old code disturbed later is
+    a second, exploratory result, and may be left to a later study.
+13. **Q13** (30 December 2026): trees are built by reading source and compiled code, nothing run. Their starting methods come from
+    each framework's architecture.
+14. **Q16** (30 December 2026): explore on petclinic only; confirm on all of Runs A, B and C.
+15. **Q18** (30 December 2026): three styles, as follows from Q1 and Q16.
+16. **Q23** (30 December 2026): an entity is a database table and a field a column, in every style.
 
 ## Words used
 
 - **Endpoint:** one thing you can ask the application to do, such as "add a visit for this pet".
-- **Handler:** the first piece of code run for an endpoint.
-- **Tree:** everything that code calls, and everything those calls call, drawn as branches.
-- **Field:** one piece of data, such as an owner's telephone number.
-- **Entity:** a group of fields for one real thing, such as an owner, a pet or a visit.
+- **Handler:** any method the framework calls. Spring and no injection have one for an endpoint; OfficeFloor has several.
+- **Tree:** a handler method and everything it may call, and everything those calls may call, drawn as branches. One
+  handler, one tree (the author, Q3).
+- **Field:** one piece of data, such as an owner's telephone number: a column in the database (Q23).
+- **Entity:** a group of fields for one real thing, such as an owner, a pet or a visit: a table in the database (Q23).
 - **Cohesive:** belonging together. A cutlery drawer is cohesive; a junk drawer is not.
 - **Form:** the way the application is built. Here, Spring or OfficeFloor.
 - **Chain:** one AI agent solving the same list of problems from start to finish. There are many chains.
@@ -58,7 +84,33 @@ count against the idea.
 
 *From the literature:* Parnas [14] argued that dividing a program by its steps is nearly always wrong. OfficeFloor divides by steps, so C has a respected argument behind it.
 
-**Answer:**
+*What the author expects (30 December 2026), before anything is measured. Not yet the final answer:*
+
+| | Entities grouped by the endpoint's problem | Unrelated code in the files it passes through |
+|---|---|---|
+| **OfficeFloor** | Best | Least |
+| **Spring** | Less, with more spill-over | More |
+| **No injection** | Good: endpoints may be focused, not pulling everything in through dependencies | Much the most, from the concentration it requires |
+
+The differences should show mostly at endpoints needing several entities. *Claude's points:* (1) OfficeFloor is
+expected to win both columns, so a third is needed where it can lose: how many files an endpoint is spread over.
+(2) The no-injection row was written after Run C's backend was seen to be the most concentrated (Q16), and the
+paper must say so.
+
+*How OfficeFloor can lose, in the author's words (30 December 2026):* "if it shows a lot of entities across many trees it wins
+nothing on cohesion. We should see isolation of entities to the handler trees solving the part of the problem
+with those entities." (`IDEA.md`, 28 to 32.)
+
+**Answer:** a trade-off is predicted, so that each style can lose (the author, 30 December 2026):
+
+1. **Entities grouped by the endpoint's problem:** OfficeFloor best, Spring less. No injection good, its endpoints being
+   focused.
+2. **Unrelated code in the files passed through:** OfficeFloor least, Spring more, no injection much the most.
+3. **Spread:** OfficeFloor can lose "by too much spread".
+4. The differences show mostly at endpoints needing several entities.
+
+*Not settled by the author:* the order of Spring and no injection on spread (Claude proposed OfficeFloor most, Spring
+between, no injection least), and how much spread is too much, which belongs to Q9.
 
 ## Part B. The tree and its pieces
 
@@ -78,7 +130,18 @@ matters.
 
 *From the literature:* The nearest work [1] judges groups of entities across whole controllers. Judging the piece under each hook was not found.
 
-**Answer:**
+**Answer:** B, the tree under each initial method (the author, 30 December 2026). A tree is a call-and-return
+structure starting with the first method called, followed to everything potentially called. So a Spring or
+no-injection endpoint is one tree, and an OfficeFloor endpoint is one tree for each function.
+
+1. *Reason, in the author's terms:* this is where OfficeFloor "can come unstuck by having too many entities over
+   smaller trees and not showing clear differentiation of trees solving cohesive problems".
+2. *What it says of other questions:* data arriving as parameters counts, not only fields, as entities are likely passed
+   in while the injected objects are the repositories (Q6). "Potentially called" means reading the code, not only
+   recording runs (Q13).
+3. *Claude's points, not decided:* smaller trees hold fewer entities by themselves, so few entities in a tree is no
+   win alone. The trees of one endpoint must also differ in their entities. Spread (Q2) is counted for each
+   endpoint, over all its trees. Whether an entity passed in counts by all its fields or only those touched is Q6.
 
 ### Q4. How do we treat code that several trees share?
 
@@ -90,7 +153,44 @@ A shared method is like a kitchen used by several flats. Does it belong to each 
 
 *Leaning:* C.
 
-**Answer:**
+**Answer:** a different angle: re-use (the author, 30 December 2026). Sharing is logic written once and used again, so
+the re-use of methods between trees is captured, and shared code counts in every tree that calls it.
+
+1. *What it shows:* whether the code is decomposed into suitable methods.
+2. *What it cannot show:* whether several methods do similar things, without interpreting what each is for.
+3. *Asked with it:* does this clustering pull in more data than in the other architectures?
+4. *Predicted:* yes: the higher the re-use, the higher the data expected in those trees.
+
+*Claude's points, not decided:* (a) Larger trees hold more shared methods and more data simply by being larger, so the
+prediction needs testing at equal tree size. (b) The telling part is data that comes in **only** through shared
+methods and that the endpoint does not need. (c) OfficeFloor re-uses in two ways, a method called from several trees and
+a function configured into several flows; the second is in the YAML, and missing it would under-count
+OfficeFloor. (d) Two trees writing the same field through no shared method is a hint of duplicated logic, not proof.
+
+*Which style re-uses most (the author, 30 December 2026):*
+
+1. **Spring** most within its trees: all of an endpoint is under one handler method, with little opportunity to break out.
+2. **OfficeFloor** re-uses in the endpoint's YAML, so each re-used function lives in its own tree, likely called directly by
+   OfficeFloor. The link between re-use and data is therefore expected to be weaker there.
+3. **No injection** least: nothing is injected for re-use, and there is likely a lot of duplication.
+
+*Claude's points, not decided:* re-use is counted in two columns, inside trees (method calls) and between trees (the
+YAML), so that neither style's kind is missed. Duplication cannot be read from re-use; copied text can be found by a
+clone detector, but the same logic written differently cannot.
+
+*Said again by the author, 30 December 2026, to keep the tree in view:* OfficeFloor has the best ability to separate
+call-and-return code into cohesive trees. Spring injects within its tree to bring in re-use. No injection does not, so
+unless it calls many static methods it likely duplicates logic.
+
+*Claude's points, not decided:* (a) No injection can also re-use by creating an object (`new`) and calling it, so that is
+counted with static calls. (b) By the definition, a Spring filter, interceptor or advice is also a method the
+framework calls, so it is a handler with its own tree. Spring then sometimes has more than one for an endpoint.
+placement-choice-study's `PLAN.md` §11, row 26, found such classes in petclinic's Spring chains.
+
+*The author agreed on (b), 30 December 2026:* Spring's filters and the like are separate trees, allowing for cohesiveness in
+each. Handlers are provided by the architecture, so this is about what an architecture provides for creating cohesive
+trees of logic (`IDEA.md`, 34). Objects a handler creates are not separate trees: constructors
+and methods alike are calls within its tree, and count only towards re-use between trees (the author, same day).
 
 ### Q5. Where does a tree stop?
 
@@ -104,7 +204,12 @@ Followed forever, a tree runs into the database and the libraries, which nobody 
 
 *From the literature:* [1] followed only applications using Spring Data repositories, because other database access was too hard to trace.
 
-**Answer:**
+**Answer:** A, where the project's own code ends (the author, 30 December 2026). *Reason:* it is a clean way to focus on the
+code, and the trees, managed by the AI or developer. This includes the repositories' own code and queries written in the
+project, as put to the author with the question.
+
+*Claude's point, not decided:* petclinic has three versions of each repository (JDBC, JPA, Spring Data) and one runs
+at a time; follow only that one, the same for every style.
 
 ## Part C. The data
 
@@ -123,7 +228,16 @@ are traced back to the entity field they carry.
 
 *From the literature:* [1] counts whole entities. Grouping database columns by use is older work, still to be read, and may be the nearest at the level of fields.
 
-**Answer:**
+**Answer:** C, fields with entities beside them (the author, 30 December 2026). *Reasons:*
+
+1. It gives a clear answer on small CRUD-like operations that update single fields, with no save button for the whole
+   entity.
+2. It lets us draw whether the use of the entities splits cleanly across trees.
+
+The data that matters is what the repositories return and what is persisted (`IDEA.md`, 30), so values in request and
+response objects are traced back to the entity fields they carry, as put to the author with the question. *Claude's
+point, not decided:* report entities as the main picture, and count the fields a tree touches, not all the fields of an
+entity it is handed.
 
 ### Q7. Is reading data the same as changing it?
 
@@ -137,7 +251,28 @@ Ten people reading a noticeboard is harmless. Ten people rewriting it needs agre
 
 *From the literature:* [1] also keeps reads and writes apart.
 
-**Answer:**
+**Answer:** B taken further: divide along create, read, update and delete (CRUD) (the author, 30 December 2026).
+
+1. *Reason:* a cohesive tree is really a function in itself. It draws in its inputs (reads) and has its outputs (writes).
+2. Creating and deleting entities are included, and each is kept separate.
+3. *A problem to handle:* a delete can cascade across the entities, so several are involved without being called
+   directly.
+4. *Loading is not use* (the author, same day): what is loaded is about efficiency, typically left joins in the database. An
+   entity counts towards a tree only if the code uses it.
+
+*How each use counts* (proposed by Claude, agreed by the author, 30 December 2026):
+
+1. **Read:** counts when the tree's code uses the entity or a field of it, never because it was loaded.
+2. **Create and update:** count where the tree's code makes the entity or sets its fields, even if saving another entity
+   is what stores it. So a cascaded save needs no mark of its own.
+3. **Delete:** the entity the code deletes counts as direct. Those removed by cascade are real outputs that no code in the
+   tree names, so they are marked **indirect** and reported apart. They do not affect whether the tree is judged
+   cohesive.
+
+*Seen in petclinic* (final code of one chain of each style, a scratch look): both run Spring Data JPA, where `Owner` cascades
+to its pets and `Pet` to its visits, so deleting an owner removes three kinds of entity while the code names one. The unused
+JDBC version writes the same deletes out by hand. So the cascade settings have to be read, and all styles compared on the
+same kind of database access. *(Not possible for Run C; Q23 replaces it.)*
 
 ### Q8. What about code and data that touch everything?
 
@@ -154,9 +289,32 @@ name. Report D to show how much it matters.
 
 *From the literature:* Long known: constructors touch nearly every field and make classes look cohesive. Leaving them out by rule is the accepted remedy [5].
 
-**Answer:**
+**Answer:** a base set, found by two rules explored side by side (the author, 30 December 2026).
 
-## Part D. Good or bad grouping
+1. What is base is an **entity with the action on it**, not the entity alone. Mostly it will be reading, but not only:
+   an audit entry could be created in every tree. The author does not expect that in petclinic; it could be so in Runs
+   A, B and C.
+2. A base entity is used significantly more across the trees than the others.
+3. Large parent entities at the top of the data (user, owner) may fall into this too, especially as a user is making the
+   request.
+4. Explore a **fixed rule** and an **outlier rule**, and see how they fare against each other.
+
+5. Count over **trees**, by the study's definition of a tree. A user read in every tree is simply a read in each. If the
+   first function creates an audit entry and every later tree updates it, *update* is the base use, and *create* is not, as
+   it happens in fewer trees.
+6. Exploring both rules may also show that they need adjusting, or that another way of finding base entities is needed.
+
+7. Record the endpoint against each tree too, as a check beside the count by trees. The author's caution: a Spring filter may
+   not be tied to an endpoint without counting it for all of them or interpreting its code.
+
+*Claude's points, not decided:* (a) OfficeFloor's YAML names the endpoint of every tree, and Spring's and no injection's main
+handlers are each mapped to one. Only filters and the like are in doubt: use the addresses they are registered for, and
+where that is everything, mark the tree **shared by all** and never guess from its code. (b) *Withdrawn:* that base must
+hold in all three styles. Chains design their own endpoints (Q11), so it is found in each chain by the same rule. (c) Report with and without the base set. (d) An outlier
+rule expects few outliers, so many base entities would hide from it. Petclinic has only eight entity classes, so it
+is a weak place to try one. (e) Choose between the rules by whether they pick sensible entities and hold steady across
+chains, never by which style they favour, and before the confirmation data are opened. (f)
+`complexity-concentration-study` has outlier rules already written, to look at first.
 
 ### Q9. How do we stop small pieces winning automatically?
 
@@ -171,7 +329,14 @@ breakfast. If we only punish mixed boxes, whoever uses the most boxes wins, and 
 
 *From the literature:* The trap is real: in [1] a group of one always scores perfectly, and cohesion rose with the number of groups. B already exists for use cases as a pair of scores [4], which could be adapted. Scattering has gone with more defects [8].
 
-**Answer:**
+**Answer:** B, both reported separately (the author, 30 December 2026).
+
+1. **Mixed:** one tree handles several unrelated entities.
+2. **Spread:** the work on one entity is divided over several trees of the same endpoint, counted by **entity and action**. Three
+   trees that all update the visit are spread; one that reads it, one that creates it and one that updates it are not.
+
+*Since Q10:* no one says which entities are unrelated, so mixing is how many entities a tree handles, read against
+chance. *Still open:* how much spread is too much.
 
 ### Q10. Who says what belongs together?
 
@@ -193,7 +358,36 @@ think again. C is kept for Q12, so that the judge and the test stay separate.
 
 *From the literature:* A new option for petclinic: **F.** the division its own team made when they split it into services: customers with pets, vets, visits [4]. *Weakness:* coarse, and petclinic only. No one was found using A, which would be new and so needs the check against B or F all the more.
 
-**Answer:**
+**Answer:** no judge of what belongs together (the author, 30 December 2026). We do not overly need to know which
+entities are cohesive with each other. We look for decomposition that **looks cohesive**: does the decomposition go well with
+the data, or are we discovering another force to be reckoned with in decomposition?
+
+**The comparison is with chance** (proposed by Claude, agreed by the author, 30 December 2026).
+
+1. "Looks cohesive" needs something to be compared with, or any pattern could be called cohesive.
+   Deal the same data out to the same trees at random, keeping how many each tree uses and how common each use is, and see
+   how much more separate the real trees are. This needs no judge, and small trees gain nothing by being small.
+2. If the trees do not follow the data, see what they do follow. Candidates: the kind of step (check, load, save), the
+   convention of the style, re-use, and size (the gravity of placement-choice-study).
+3. The study can then say a decomposition follows its data, not that it is the *right* one for the problem. The three styles
+   solving the same problems is what keeps the comparison fair.
+4. `README.md` and `CLAUDE.md`, rule 4, were reworded to match.
+5. The crowd of chains as judge, listed as new in `LITERATURE.md`, is no longer used.
+
+*From the search asked for by the author (30 December 2026; `LITERATURE.md` [20] to [28]):* plain chance is too easy. In [21] none of 233
+million random arrangements matched the developers' own, so all three styles would probably pass.
+
+**Three comparisons are used, rival forces the main one** (proposed by Claude, agreed by the author, 30 December 2026):
+
+1. **Chance, as the floor.** Shuffle which tree uses what, keeping how many uses each tree has and how common each is [26]. Report how far
+   above chance each style is, not only whether it is.
+2. **Near misses.** Move or swap one use between two trees of the same endpoint. How many such small changes would separate the
+   data better? [21] This tests whether the handlers on offer were well used. An endpoint with one tree has nothing to swap.
+3. **Rival forces.** Measure how well the trees agree with each candidate force (data, step, convention, re-use, size) on one
+   yardstick, as [20] did for packages.
+
+*A limit:* with few trees or few entities there are few ways to shuffle, so the first is done over the whole application and
+not for each endpoint.
 
 ### Q11. If data does not belong together, must it be separated?
 
@@ -206,7 +400,23 @@ mixing is then in the problem, not the code.
 
 *Leaning:* B. C is tempting, but needs a rule for which piece is allowed to mix.
 
-**Answer:**
+**Answer:** none of these; mixing is part of the solution (the author, 30 December 2026).
+
+1. The problem requires a function as its solution. That function takes its inputs and creates its outputs, and that mix
+   is right for the problem.
+2. It is a fault only when it is **not well isolated**.
+3. *Predicted:* reads are spread well across the trees. Creates, updates and deletes show little spread. Even the reads
+   should be isolated to the appropriate decomposition of the solution.
+4. *A fact about the data:* in Runs A, B and C each chain designs its own endpoints, so the same endpoint cannot be found
+   across chains or styles.
+
+**Every measure is taken inside one chain, and the styles are compared by their chains' results** (proposed by Claude, agreed by
+the author, 30 December 2026). What is held still is the list of requests, not the endpoints.
+
+*What follows (Claude):* (a) Entities are probably each chain's own
+design too, so the base set (Q8) is found in each chain by the same rule, not once for all styles. (b) For each entity and
+action, count how many of the chain's trees do it. Styles have different numbers of trees, so the shuffle of Q10 is what
+makes those counts comparable.
 
 ### Q12. How do we show it matters?
 
@@ -222,7 +432,15 @@ large things cost more anyway.
 
 *From the literature:* The hardest test. The usual class cohesion measure failed it once size was allowed for [6, 7]; cohesion inside functions passed when added to other measures [9, abstract only]. Use and change are known to disagree at times [3], so change is a real test.
 
-**Answer:**
+**Answer:** B, as a second result and only as a guess (the author, 30 December 2026). Inside a chain, does poor isolation of an
+entity go with more old code disturbed later?
+
+1. It may be left to a later study of consequence.
+2. *Reason:* this study at least gives a way of **seeing** decomposition; **why**, and what it costs, can be discovered later.
+
+*What follows (Claude):* it is exploratory. No claim of the paper rests on it, and it is reported whichever way it falls,
+against size alone. Old code disturbed is defined as in placement-choice-study (`PLAN.md`, H16): existing lines a request
+removes or rewrites.
 
 ## Part E. Measuring it
 
@@ -240,7 +458,22 @@ start it and ask. Neither says what happens *inside* each piece.
 
 *From the literature:* Supported: ordinary tools miss much of a framework's wiring [16, 17], and recording took more effort without a better result [2]. Existing tools may do part of the work.
 
-**Answer:**
+**Answer:** A and B; no recording of requests (the author, 30 December 2026). The code is read, source and compiled, and nothing
+has to be run.
+
+1. *Where trees start* comes from the **architecture of each framework**: which methods it calls. That is separate from the
+   call-and-return tree followed from each such method.
+2. **OfficeFloor:** through the YAML.
+3. **Spring:** through its annotations and its conventions for configuring endpoint handling.
+4. **No injection:** whatever means it has to hook an endpoint to a method.
+5. Each is also checked for filters and any other trees the framework calls.
+
+This replaces `IDEA.md`, 15 and 16, as to following Spring's wiring from its running state.
+
+*What follows (Claude):* (a) For each framework a written list is made of every way it can call the application's methods, from
+its documentation, before any chain is read. A way missed is a whole kind of tree missed, so the lists need the same care for
+each. (b) In Spring, which class stands behind an injected interface is worked out from annotations and the active profile;
+where it cannot be, it is reported. (c) Each version measured must compile, but not start.
 
 ### Q14. How do we know the trees are right?
 
@@ -252,6 +485,17 @@ unfair.
 - **C.** Both, with the errors counted for each form.
 
 *Leaning:* C. *Also to settle:* how many errors are too many.
+
+*Where this stands (30 December 2026): put to the author, not answered.* Recording requests was ruled out in Q13, so B is gone. What
+was proposed:
+
+1. **Examples with known answers.** Small applications written in each style, where every tree and every table it uses is known: a filter, a
+   cascaded delete, a function used by two endpoints, a query in SQL. They also supply the no-injection code petclinic lacks.
+2. **Hand checks.** Trees picked at random, the same number for each style, each traced **before** the tool's answer is seen.
+3. **Errors counted for each style.** Suggested targets: at least 95% of the entity uses right in every style, and no style more than 3
+   points behind another. If missed, the tool is fixed before going on.
+4. *A gap:* with Run C locked, no injection rests on the known examples until the runs are opened; then a sample is checked by hand
+   before any result is looked at.
 
 **Answer:**
 
@@ -303,6 +547,19 @@ stay locked until placement-choice-study sets its tag `plan-v1`, not set on this
 **Answer:** petclinic for exploration, Runs A, B and C for confirmation (the author, 30 December 2026; no
 reason given). The runs stay locked until placement-choice-study's tag `plan-v1` is set *and* this study's own plan
 is fixed.
+
+*Is part of Runs A, B and C already set aside for exploring?* (looked for on 30 December 2026 at the author's request, in the
+plans, notes, configuration and history of placement-choice-study, placement-gravity-study and the UI harness; no run was opened.)
+**None was found.** placement-choice-study's `runs.yaml` locks chains 1 to 10 of all four Spring and OfficeFloor stacks. The
+nearest thing is placement-gravity-study's pilot: one Spring and one OfficeFloor chain, kept out of its analysis, but of
+**petclinic** (chain 9 of `blind-202608100006`).
+
+**No chain of Runs A, B and C is used for exploring** (the author, 30 December 2026). Taking one from each stack was considered and
+turned down: it creates more problems than it is worth. Exploring can follow the confirmation, possibly setting up
+another data set to try things on.
+
+*What this leaves, not decided:* the tool still needs trying on code without injection before the confirmation (point 4
+above). A small example written for its tests, with the right answers known beforehand, would do for finding faults.
 
 ### Q17. How do we handle the two forms getting different instructions?
 
@@ -378,3 +635,34 @@ the paper will ask whether the study's idea of a good division is the wrong one.
 *Leaning:* A. It turns the objection into something the study can lose.
 
 **Answer:**
+
+### Q22. How is each rival force told apart?
+
+(Added 30 December 2026, from Q10.) To say trees follow the steps of the work rather than its data, each force needs a rule for
+when two trees, or two uses of data, are alike by that force. The candidates: data, step (check, load, save), the
+convention of the style, re-use, and size. Two forces can go together, so the rules must be able to separate them. To be taken
+before the prototype, with options drawn from how [20] measured its own.
+
+**Answer:**
+
+### Q23. What is an entity where there may be no entity classes?
+
+(Added 30 December 2026, from Q13.) The UI harness's `docs/PLAN.md` §2.3 says Run C is **Javalin with plain JDBC**: no
+container, no annotations, each handler a function of the request. `docs/SUT_CONTRACT.md` says the Spring and OfficeFloor stacks
+use Flyway and H2, without saying how they reach the database. All start from an empty database and design their own tables. (Only
+these documents were read, no run.)
+
+So Run C may have no entity classes, only SQL. This also breaks the condition under Q7 that all styles be compared on the same
+kind of database access.
+
+- **A.** An entity is a class, where there is one.
+- **B.** An entity is a **database table** and a field is a **column**, in every style. The migrations list them all; entity classes and
+  SQL are both traced to them.
+- **C.** Leave Run C out of the measures by data.
+
+*Leaning:* B. *Also to settle:* (1) in JDBC the project's own code copies columns into objects, which is loading done by hand: by
+"loading is not use" (Q7) such copying should not count, by a rule on what the code does. (2) Deletes written out by hand count as direct in
+JDBC and as indirect where they cascade, so spread of deletes is reported with and without the indirect ones.
+
+**Answer:** B, an entity is a database table and a field is a column, in every style (the author, 30 December 2026). The two details
+above were put with it and not objected to.

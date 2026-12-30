@@ -32,6 +32,8 @@ more than that.
 1. Comparing two architectures by how each divides the same problem's data.
 2. Doing it at the level of fields.
 3. Taking what belongs together from many separate solutions of the same problem.
+   *(No longer used since Q10 was decided, 30 December 2026: no judge is needed. Whether comparing a decomposition with
+   chance is new has not been searched for.)*
 
 What would **not** be new: going from each controller to the data it uses, telling reads from writes,
 clustering by shared use, or scoring mixing and scattering side by side. The paper has to credit these.
@@ -158,6 +160,77 @@ Analysis Framework for Spring Core Technologies", ASE 2022.
 linked in code usually also changed together, but not all that changed together were linked. *Means here:*
 change carries information the code does not show, so it can serve as a separate test.
 
+**[19] M. Eaddy, A. Aho and G. C. Murphy,** "Identifying, Assigning, and Quantifying Crosscutting Concerns", ACoM 2007.
+[doi:10.1109/ACOM.2007.4](https://doi.org/10.1109/ACOM.2007.4)
+([copy](http://www.cs.columbia.edu/~eaddy/publications/Identifying,%20Assigning,%20and%20Quantifying%20Crosscutting%20Concerns.pdf)).
+Section on measures and results read.
+- *Did:* restates Wong's two measures. **Dedication:** how much of a component's lines belong to a concern.
+  **Concentration:** how much of a concern's lines are in one component. Turns each into a score from 0 to 1:
+  degree of focus and degree of scattering. Tried on one C# program of 13,534 lines.
+- *Means here:* with an endpoint as the concern, dedication **is** the percentage of a file its tree uses
+  (`IDEA.md`, 21). That percentage is not new and must be credited to Wong. What was not seen there: splitting the
+  unused part by whether it shares data, setting common entities apart as a base, and comparing architectures.
+
+### On decomposition following cohesion, or another force (searched for Q10, 30 December 2026)
+
+**[20] F. Beck and S. Diehl,** "On the Congruence of Modularity and Code Coupling", ESEC/FSE 2011, 354-364.
+[doi:10.1145/2025113.2025162](https://doi.org/10.1145/2025113.2025162)
+([copy](https://www.st.uni-trier.de/diehl/pubs/esecfse11.pdf)). Method, main results and conclusion read.
+- *Did:* asked which principles the packages of 16 open-source projects really follow. Took several kinds of tie between
+  classes (dependencies, inheritance, using similar things, changing together, owner, copied code, similar words), and
+  measured how far each agrees with the packages, against a baseline of no relation at all.
+- *Found:* no single principle dominates. Sharing a parent class within the project agreed best. Dependencies, changing
+  together and exact copies agreed well; similar words less; who owns the code barely more than the baseline.
+- *Means here:* **the nearest work to Q10's question, and a design to follow:** several candidate forces, one yardstick, one
+  baseline. It studied packages, not handler trees, and not the data used.
+
+**[21] M. Paixão,** PhD thesis, University College London, 2018, "Software Restructuring: Understanding Longitudinal Architectural Changes and
+Refactoring" ([copy](https://discovery.ucl.ac.uk/10060511/1/thesis_final_matheus_paixao.pdf)). Section on the comparison with
+chance read. A search result says it is also in *IEEE Transactions on Evolutionary Computation*, 2018; not checked.
+- *Did:* compared developers' packages with a million random ones for each of 233 releases of 10 systems.
+- *Found:* not one of the 233 million was as cohesive as the developers' own. The author calls this only a "weak sanity
+  check", and says it does not show that developers care about cohesion: they may follow something else that goes with it.
+  Then tried a harder test, moving one class at a time: the developers beat at least 96.7% of those near neighbours on
+  cohesion.
+- *Means here:* **plain chance is too easy to beat.** All three styles would probably pass, and the test would tell them
+  apart poorly. The near-neighbour test is the stronger one.
+
+**[22] F. Brito e Abreu and M. Goulão,** "Coupling and Cohesion as Modularization Drivers: Are We Being Over-Persuaded?", CSMR 2001.
+[doi:10.1109/CSMR.2001.914968](https://doi.org/10.1109/CSMR.2001.914968). **Abstract only.** From a large mixed sample:
+coupling and cohesion "do not seem to be the dominant driving forces". *Means here:* the question, force language included,
+was asked in 2001. [21] points the other way, so it is not settled.
+
+**[23] I. Candela and others,** "Using Cohesion and Coupling for Software Remodularization: Is It Enough?", *ACM TOSEM* 25(3), 2016.
+[doi:10.1145/2928268](https://doi.org/10.1145/2928268). **Abstract only; it does not give the answer.** Packages of 100 open-source
+systems, and a survey of 29 developers on what drives their decisions.
+
+**[24] S. Sarkar, G. Maskeri Rama and A. Kak,** "API-Based and Information-Theoretic Metrics for Measuring the Quality of Software
+Modularization", *IEEE TSE* 33(1), 2007, 14-32. [doi:10.1109/TSE.2007.256942](https://doi.org/10.1109/TSE.2007.256942). **Abstract
+only.** Checked its measures by comparing developers' modules with the same functions dealt to modules at random.
+
+**[25] P. Tarr and others,** "N Degrees of Separation: Multi-Dimensional Separation of Concerns", ICSE 1999, 107-119
+([copy](https://www.cs.ubc.ca/~gregor/teaching/papers/p107-tarr.pdf)). Introduction only. Names the "tyranny of the dominant
+decomposition". *Means here:* a name for what it is to divide by one force at the cost of the rest.
+
+**[26] N. Gotelli,** "Null Model Analysis of Species Co-Occurrence Patterns", *Ecology* 81(9), 2000, 2606-2621
+([copy](https://www.uvm.edu/~ngotelli/manuscriptpdfs/Ecology81p2606.pdf)). **[27] W. Ulrich and N. Gotelli,** "Pattern Detection in Null
+Model Analysis", *Oikos* 122, 2013, 2-18.
+[doi:10.1111/j.1600-0706.2012.20325.x](https://doi.org/10.1111/j.1600-0706.2012.20325.x). Abstracts and parts read.
+- *Did:* ecologists have the same problem: which species live on which islands, and is the pattern more than chance? Their
+  table of species by island is our table of entities by tree.
+- *Found:* how the shuffle is done decides the answer. Keeping fixed how common each species is gave no false
+  alarms. One table can look both separated and grouped, so they advise several measures, and looking at pairs.
+- *Means here:* fifty years of argument to borrow from. Keep how common each entity use is, and report by pairs as well as
+  by one figure.
+
+**[28] L. Šubelj and M. Bajec,** "Community Structure of Complex Software Systems", 2011.
+[arXiv:1105.4276](https://arxiv.org/abs/1105.4276). Parts read. In networks of class dependencies from Java and some libraries, the
+natural groups were much more separate than the packages, which did not match them. Measured against random graphs.
+
+**What this does to the claims of being new:** asking whether decomposition follows cohesion or another force is **not new**, nor is
+comparing with chance; both have been done for packages. Not found: doing it for the trees under handlers, with the
+**data** they use, across architectures solving the same problems, or on agents' code.
+
 ## Still to read
 
 1. [9] in full, and Bieman and Kang on class cohesion.
@@ -169,6 +242,10 @@ change carries information the code does not show, so it can serve as a separate
 5. Navathe and others on grouping database columns by the transactions that use them. **The likeliest prior
    work at the level of fields,** so it matters to novelty claim 2. The download failed.
 6. Jackson, Bunch, MoJo and Evans: not looked at beyond search results.
+7. W. E. Wong, S. S. Gokhale and J. R. Horgan, "Quantifying the Closeness between Program Components and Features",
+   *Journal of Systems and Software* 54(2), 2000, 87-98.
+   [doi:10.1016/S0164-1212(00)00029-7](https://doi.org/10.1016/S0164-1212(00)00029-7). **Not read: no free copy was
+   found.** Known only through [19].
 
 ## What it must answer
 
